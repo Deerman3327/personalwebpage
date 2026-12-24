@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer"><title>链接访问</title>
+<link rel="icon" href="data:,">
+<style>body{margin:0;color:#474c53;font:16px/1.6 system-ui,sans-serif}main{height:100vh;height:100dvh;display:grid;place-items:center}iframe{border:0;display:block;width:100%;height:100vh;height:100dvh}form{width:min(88vw,360px);display:grid;gap:14px;text-align:center}form label{font-weight:600;color:#151821;font-size:20px}form input,form button{border:1px solid #dadde4;border-radius:12px;padding:13px 12px;font:inherit}form button{background:#121317;color:white;cursor:pointer}form small{color:#596175}main[hidden],iframe[hidden]{display:none}</style>
+</head><body><main id="msg" role="status"><form id="gate" autocomplete="off"><label for="access">需要完整的分享链接</label><small id="hint">请粘贴完整链接，或输入链接中 # 后的访问码。</small><input id="access" type="password" autocomplete="off" spellcheck="false" placeholder="完整链接或访问码" required><button type="submit">打开</button></form></main>
+<iframe hidden title="演示" referrerpolicy="no-referrer" allow="fullscreen; microphone" allowfullscreen></iframe>
+<script>
+'use strict';
+const box=document.querySelector('iframe'),message=document.querySelector('main');
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const link=()=>location.hash.slice(1).split('.');
+const form=document.getElementById('gate');
+const hint=document.getElementById('hint');
+form.onsubmit=e=>{
+ e.preventDefault();
+ const val=document.getElementById('access').value.trim().split('#').pop();
+ if(!/^[a-f0-9]{32}(?:\.[0-4])?$/i.test(val)){hint.textContent='访问码不完整，请重新复制。';return;}
+ location.replace(location.pathname+'#'+val.toLowerCase());
+ location.reload();
+};
+const token=link()[0];
+const pages=[];
+function openPage(){
+ const [key,n]=link();
+ if(key!==token){location.reload();return}
+ const page=pages[/^[0-4]$/.test(n)?Number(n):0];
+ document.title=page.title;
+ message.hidden=true;box.hidden=false;
+ box.srcdoc=page.doc;
+}
+async function unlock(){
+ if(!/^[a-f0-9]{32}$/i.test(token)){window.onhashchange=()=>location.reload();return;}
+ message.textContent='正在打开…';
+ const raw=Uint8Array.from(token.match(/../g),h=>parseInt(h,16));
+ const secret=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const parts=await Promise.all(Array.from({length:13},async(_,i)=>{
+  const res=await fetch('./'+i+'.bin',{referrerPolicy:'no-referrer',credentials:'omit'});
+  if(!res.ok)throw new Error('load');
+  return res.arrayBuffer();
+ }));
+ const packet=new Uint8Array(await new Blob(parts).arrayBuffer());
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(0,12)},secret,packet.subarray(12));
+ const bundle=JSON.parse(new TextDecoder().decode(clear));
+ const refs={};
+ for(const [file,[mime,data]] of Object.entries(bundle.assets))refs[file]=URL.createObjectURL(new Blob([bytes(data)],{type:mime}))+'#'+file;
+ for(const [n,entry] of bundle.pages.entries()){
+  const html=entry.html.replaceAll(/@@GO([0-9])@@/g,(_,j)=>location.pathname+'#'+token+'.'+j)
+    .replaceAll(/@@FILE:([\w.\/-]+)@@/g,(_,file)=>refs[file]);
+  const js='const __art='+JSON.stringify(refs)+';\n'+entry.js.replaceAll(/@@FILE:([\w.\/-]+)@@/g,(_,file)=>refs[file]);
+  const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
+  pages.push({title:entry.title,doc:html.replace('@@CODE@@',url)});
+ }
+ window.addEventListener('hashchange',openPage);
+ openPage();
+}
+unlock().catch(()=>{message.hidden=false;box.hidden=true;message.textContent='无法打开，请检查链接是否完整并刷新重试。'});
+</script></body></html>
