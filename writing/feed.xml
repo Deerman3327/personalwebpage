@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss version="2.0">
+  <channel>
+    <title>deerman · 随笔</title>
+    <link>https://deerman3327.github.io/personalwebpage/writing/</link>
+    <description>李志铭的随笔</description>
+    <language>zh-CN</language>
+    <item>
+      <title>AI 笔记 05｜GPT-6.3 和 Skydive 对具身智能行业意味着什么？</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/skydive-robotics/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/skydive-robotics/</guid>
+      <description>一款用来操作电脑的 AI，第一次尝试就操控机械臂把积木放进了纸箱。未来，机器人公司还需要自己训练大脑吗？</description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0800</pubDate>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>投资笔记 02｜买入美光这一年，我有两次犹豫</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/micron/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/micron/</guid>
+      <description>200 多美元的时候，我犹豫要不要买。700 美元的时候，我犹豫要不要卖。</description>
+      <pubDate>Wed, 16 Dec 2026 16:30:00 -0500</pubDate>
+      <category>投资</category>
+    </item>
+    <item>
+      <title>GTM 手记 01｜一台手机，为什么需要四种产品编码？</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/phone-product-codes/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/phone-product-codes/</guid>
+      <description>从 SKU、MPART、PPART、PSPART 聊聊手机行业的产品主数据与供应链管理</description>
+      <pubDate>Thu, 10 Dec 2026 13:02:50 +0000</pubDate>
+      <category>商业</category>
+      <category>GTM</category>
+    </item>
+    <item>
+      <title>商业观察 02｜企业如何评价一个人的价值？</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/performance-management/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/performance-management/</guid>
+      <description>关于 KPI、PBC、OKR的异同思考</description>
+      <pubDate>Thu, 10 Dec 2026 12:29:54 +0000</pubDate>
+      <category>商业</category>
+      <category>GTM</category>
+    </item>
+    <item>
+      <title>AI 笔记 04｜为什么 AI 和我聊天时很聪明，做起报告却很空洞？</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/ai-and-writing/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/ai-and-writing/</guid>
+      <description>我的思考没有消失，只是淹没在了另外900个字里。</description>
+      <pubDate>Wed, 09 Dec 2026 15:39:43 +0000</pubDate>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>产品手记 02｜手机明明可以录音，为什么还有人买录音笔？</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/plaud/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/plaud/</guid>
+      <description>我曾经觉得，把手机录音、转写和总结整合到一个 App 里就够了。在 Plaud 做了十余场用户深访之后，我对这件事有了不同的看法。</description>
+      <pubDate>Fri, 23 Oct 2026 22:20:00 +0800</pubDate>
+      <category>产品</category>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>AI Notes 03 | AI Is Making Implementation Cheap</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/implementation-is-cheap/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/implementation-is-cheap/</guid>
+      <description>I used to get stuck trying to put a website online. Now that AI can help with the code and deployment, I spend more time figuring out what I actually want to build.</description>
+      <pubDate>Thu, 07 May 2026 13:23:23 +0000</pubDate>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>AI 笔记 03｜AI 什么都会做了，我却更烦了</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/ai-and-creation/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/ai-and-creation/</guid>
+      <description>在追赶和Fomo中间的反思</description>
+      <pubDate>Thu, 07 May 2026 13:10:19 +0000</pubDate>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>投资笔记 01｜我的投资初探，关于财富自由的三个问题</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/investing-notes/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/investing-notes/</guid>
+      <description>快毕业时，我开始考虑怎么打理自己的收入。这篇笔记里，我梳理了投资股市的理由、普通人容易亏钱的原因，以及指数基金的几种投法。</description>
+      <pubDate>Fri, 18 Jul 2025 00:00:00 +0800</pubDate>
+      <category>投资</category>
+    </item>
+    <item>
+      <title>产品手记 01｜AI 陪伴型硬件的设计思路</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/ai-companions/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/ai-companions/</guid>
+      <description>在 AGI Playground 的一场圆桌上，几位创业者聊起了怎么给 AI 宠物设计性格。从 Ropet 的反应和小脾气说起，聊聊人为什么会对一件硬件产生感情。</description>
+      <pubDate>Fri, 27 Jun 2025 00:00:00 +0800</pubDate>
+      <category>产品</category>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>AI 笔记 02｜编程世界里的乐高积木，我的低代码开发初体验</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/low-code/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/low-code/</guid>
+      <description>实习时，我常常要整理海外用户的评论。后来做课程项目，我用 Dify 把评论分类、填表和生成报告这几步串了起来。</description>
+      <pubDate>Fri, 02 May 2025 00:00:00 +0800</pubDate>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>AI 笔记 01｜从耶鲁课堂到 YOYO 助手，AI 的瓶颈在哪里？</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/ai-in-practice/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/ai-in-practice/</guid>
+      <description>在耶鲁上法律课时，我要用三个工具才能把录音整理成笔记。后来在 Plaud 实习，再到听说 YOYO 点咖啡的案例，我逐渐看清了 AI 把一件事做完有多难。</description>
+      <pubDate>Wed, 23 Apr 2025 00:00:00 +0800</pubDate>
+      <category>AI</category>
+      <category>产品</category>
+    </item>
+    <item>
+      <title>商业观察 01｜聊聊我的大学专业，供应链管理</title>
+      <link>https://deerman3327.github.io/personalwebpage/writing/supply-chain/</link>
+      <guid>https://deerman3327.github.io/personalwebpage/writing/supply-chain/</guid>
+      <description>从一杯柠檬茶的原料采购和配送说起，聊聊我在港中深学了四年的供应链管理、上过的课，以及毕业后能做的工作。</description>
+      <pubDate>Wed, 16 Apr 2025 00:00:00 +0800</pubDate>
+      <category>商业</category>
+    </item>
+  </channel>
+</rss>
