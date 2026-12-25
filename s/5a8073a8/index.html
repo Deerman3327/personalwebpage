@@ -17,7 +17,7 @@ form.onsubmit=e=>{
  e.preventDefault();
  const val=document.getElementById('access').value.trim().split('#').pop();
  if(!/^[a-f0-9]{32}(?:\.[0-6])?$/i.test(val)){hint.textContent='访问码不完整，请重新复制。';return;}
- location.replace(location.pathname+'#'+val.toLowerCase());
+ location.replace(location.pathname+location.search+'#'+val.toLowerCase());
  location.reload();
 };
 const token=link()[0];
@@ -55,7 +55,7 @@ async function unlock(){
  const refs={};
  for(const [file,[mime,data]] of Object.entries(bundle.assets))refs[file]=URL.createObjectURL(new Blob([bytes(data)],{type:mime}))+'#'+file;
  for(const [n,entry] of bundle.pages.entries()){
-  const html=entry.html.replaceAll(/@@GO([0-9])@@/g,(_,j)=>location.pathname+'#'+token+'.'+j)
+  const html=entry.html.replaceAll(/@@GO([0-9])@@/g,(_,j)=>location.pathname+location.search+'#'+token+'.'+j)
     .replaceAll(/@@FILE:([\w.\/-]+)@@/g,(_,file)=>refs[file]);
   const js='const __art='+JSON.stringify(refs)+';\n'+entry.js.replaceAll(/@@FILE:([\w.\/-]+)@@/g,(_,file)=>refs[file]);
   const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
