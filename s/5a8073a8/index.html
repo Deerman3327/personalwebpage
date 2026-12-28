@@ -48,7 +48,7 @@ async function unlock(){
   const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(0,12)},secret,packet.subarray(12));
   return JSON.parse(new TextDecoder().decode(clear));
  }
- const additions=["51fd7d656b-0.bin", "51fd7d656b-1.bin", "51fd7d656b-2.bin", "51fd7d656b-3.bin", "51fd7d656b-4.bin", "51fd7d656b-5.bin", "51fd7d656b-6.bin", "51fd7d656b-7.bin", "51fd7d656b-8.bin"];
+ const additions=["b790cf2e14-0.bin", "b790cf2e14-1.bin", "b790cf2e14-2.bin", "b790cf2e14-3.bin", "b790cf2e14-4.bin", "b790cf2e14-5.bin", "b790cf2e14-6.bin", "b790cf2e14-7.bin", "b790cf2e14-8.bin"];
  let loaded=0; const total=13+additions.length;
  const [bundle,update]=await Promise.all([read(Array.from({length:13},(_,i)=>i+'.bin')),read(additions)]);
  bundle.pages=update.pages;Object.assign(bundle.assets,update.assets);
