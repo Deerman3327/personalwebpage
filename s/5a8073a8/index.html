@@ -29,7 +29,7 @@ const hint=document.getElementById('hint');
 form.onsubmit=e=>{
  e.preventDefault();
  const val=document.getElementById('access').value.trim().split('#').pop();
- if(!/^[a-f0-9]{32}(?:\.(?:[0-9]|10))?$/i.test(val)){hint.textContent='访问码不完整，请重新复制。';return;}
+ if(!/^[a-f0-9]{32}(?:\.(?:[0-9]|1[01]))?$/i.test(val)){hint.textContent='访问码不完整，请重新复制。';return;}
  location.replace(location.pathname+location.search+'#'+val.toLowerCase());
  location.reload();
 };
@@ -38,7 +38,7 @@ const pages=[];
 function openPage(){
  const [key,n]=link();
  if(key!==token){location.reload();return}
- const page=pages[/^(?:[0-9]|10)$/.test(n)?Number(n):10];
+ const page=pages[/^(?:[0-9]|1[01])$/.test(n)?Number(n):10];
  document.title=page.title;
  message.hidden=true;box.hidden=false;
  box.srcdoc=page.doc;
@@ -61,14 +61,14 @@ async function unlock(){
   const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(0,12)},secret,packet.subarray(12));
   return JSON.parse(new TextDecoder().decode(clear));
  }
- const additions=["d1b2ecc635-0.bin", "d1b2ecc635-1.bin", "d1b2ecc635-2.bin", "d1b2ecc635-3.bin", "d1b2ecc635-4.bin", "d1b2ecc635-5.bin", "d1b2ecc635-6.bin", "d1b2ecc635-7.bin", "d1b2ecc635-8.bin"];
+ const additions=["a965f56763-0.bin", "a965f56763-1.bin", "a965f56763-2.bin", "a965f56763-3.bin", "a965f56763-4.bin", "a965f56763-5.bin", "a965f56763-6.bin", "a965f56763-7.bin", "a965f56763-8.bin"];
  let loaded=0; const total=13+additions.length;
  const [bundle,update]=await Promise.all([read(Array.from({length:13},(_,i)=>i+'.bin')),read(additions)]);
  bundle.pages=update.pages;Object.assign(bundle.assets,update.assets);
  const refs={};
  for(const [file,[mime,data]] of Object.entries(bundle.assets))refs[file]=URL.createObjectURL(new Blob([bytes(data)],{type:mime}))+'#'+file;
  for(const [n,entry] of bundle.pages.entries()){
-  const html=entry.html.replaceAll(/@@GO((?:[0-9]|10))@@/g,(_,j)=>location.pathname+location.search+'#'+token+'.'+j)
+  const html=entry.html.replaceAll(/@@GO((?:[0-9]|1[01]))@@/g,(_,j)=>location.pathname+location.search+'#'+token+'.'+j)
     .replaceAll(/@@FILE:([\w.\/-]+)@@/g,(_,file)=>refs[file]);
   const js='const __art='+JSON.stringify(refs)+';\n'+entry.js.replaceAll(/@@FILE:([\w.\/-]+)@@/g,(_,file)=>refs[file]);
   const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
