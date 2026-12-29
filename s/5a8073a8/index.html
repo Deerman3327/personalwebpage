@@ -3,12 +3,25 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="referrer" content="no-referrer"><title>链接访问</title>
 <link rel="icon" href="data:,">
-<style>body{margin:0;color:#474c53;font:16px/1.6 system-ui,sans-serif}main{height:100vh;height:100dvh;display:grid;place-items:center}iframe{border:0;display:block;width:100%;height:100vh;height:100dvh}form{width:min(88vw,360px);display:grid;gap:14px;text-align:center}form label{font-weight:600;color:#151821;font-size:20px}form input,form button{border:1px solid #dadde4;border-radius:12px;padding:13px 12px;font:inherit}form button{background:#121317;color:white;cursor:pointer}form small{color:#596175}main[hidden],iframe[hidden]{display:none}</style>
+<style>body{margin:0;color:#474c53;font:16px/1.6 system-ui,sans-serif}main{height:100vh;height:100dvh;display:grid;place-items:center}iframe{border:0;display:block;width:100%;height:100vh;height:100dvh}form{width:min(88vw,360px);display:grid;gap:14px;text-align:center}form label{font-weight:600;color:#151821;font-size:20px}form input,form button{border:1px solid #dadde4;border-radius:12px;padding:13px 12px;font:inherit}form button{background:#121317;color:white;cursor:pointer}form small{color:#596175}main[hidden],iframe[hidden]{display:none}
+@media screen and (min-width:900px) and (min-aspect-ratio: 7/5){
+ #projection:has(iframe:not([hidden])){position:fixed;inset:0;overflow:clip}
+ #projection iframe{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+   transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center}
+}
+</style>
 </head><body><main id="msg" role="status"><form id="gate" autocomplete="off"><label for="access">需要完整的分享链接</label><small id="hint">请粘贴完整链接，或输入链接中 # 后的访问码。</small><input id="access" type="password" autocomplete="off" spellcheck="false" placeholder="完整链接或访问码" required><button type="submit">打开</button></form></main>
-<iframe hidden title="演示" referrerpolicy="no-referrer" allow="fullscreen; microphone" allowfullscreen></iframe>
+<div id="projection"><iframe hidden title="演示" referrerpolicy="no-referrer" allow="fullscreen; microphone" allowfullscreen></iframe></div>
 <script>
 'use strict';
 const box=document.querySelector('iframe'),message=document.querySelector('main');
+function fitFrame(){
+ const fit=Math.min(window.innerWidth/1280,window.innerHeight/720);
+ box.style.setProperty('--fit',fit);
+}
+fitFrame();
+window.addEventListener('resize',fitFrame);
+document.addEventListener('fullscreenchange',fitFrame);
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const link=()=>location.hash.slice(1).split('.');
 const form=document.getElementById('gate');
@@ -48,7 +61,7 @@ async function unlock(){
   const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(0,12)},secret,packet.subarray(12));
   return JSON.parse(new TextDecoder().decode(clear));
  }
- const additions=["5560222726-0.bin", "5560222726-1.bin", "5560222726-2.bin", "5560222726-3.bin", "5560222726-4.bin", "5560222726-5.bin", "5560222726-6.bin", "5560222726-7.bin", "5560222726-8.bin"];
+ const additions=["0a4b5c1c48-0.bin", "0a4b5c1c48-1.bin", "0a4b5c1c48-2.bin", "0a4b5c1c48-3.bin", "0a4b5c1c48-4.bin", "0a4b5c1c48-5.bin", "0a4b5c1c48-6.bin", "0a4b5c1c48-7.bin", "0a4b5c1c48-8.bin"];
  let loaded=0; const total=13+additions.length;
  const [bundle,update]=await Promise.all([read(Array.from({length:13},(_,i)=>i+'.bin')),read(additions)]);
  bundle.pages=update.pages;Object.assign(bundle.assets,update.assets);
